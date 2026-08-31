@@ -1,4 +1,4 @@
-# Swift DCE
+# Swift Dead-Code Elimination (dce)
 
 Conservative dead-code reporting for Swift Package Manager projects.
 
