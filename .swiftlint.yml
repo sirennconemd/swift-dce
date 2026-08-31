@@ -1,0 +1,54 @@
+included:
+  - Package.swift
+  - Sources
+  - Tests
+
+excluded:
+  - .build
+  - .swiftpm
+  - DerivedData
+
+opt_in_rules:
+  - cognitive_complexity
+  - empty_count
+  - empty_string
+  - explicit_init
+  - fatal_error_message
+  - first_where
+  - joined_default_parameter
+  - last_where
+  - legacy_multiple
+  - modifier_order
+  - redundant_nil_coalescing
+  - sorted_imports
+  - toggle_bool
+  - unneeded_parentheses_in_closure_argument
+  - vertical_whitespace_closing_braces
+  - vertical_whitespace_opening_braces
+  - yoda_condition
+
+line_length:
+  warning: 120
+  error: 160
+  ignores_comments: true
+  ignores_urls: true
+
+cyclomatic_complexity:
+  warning: 5
+  error: 10
+  ignores_case_statements: true
+
+cognitive_complexity:
+  warning: 7
+  error: 15
+
+identifier_name:
+  min_length:
+    warning: 2
+  excluded:
+    - id
+
+trailing_comma:
+  mandatory_comma: true
+
+reporter: xcode
