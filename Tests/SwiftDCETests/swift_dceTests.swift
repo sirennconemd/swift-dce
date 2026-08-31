@@ -7,11 +7,11 @@ import Testing
 typealias DLocation = swift_dce.SourceLocation
 
 @Test func parsesCLIOptions() throws {
-  let options = try ScanOptions.parse(["scan", "Project", "--json", "--strict"])
+  let options = try ScanOptions.parse(["Project", "--json", "--strict"])
   #expect(options.path == "Project")
   #expect(options.json)
   #expect(options.strict)
-  #expect(throws: (any Error).self) { try ScanOptions.parse(["scan", "a", "b"]) }
+  #expect(throws: (any Error).self) { try ScanOptions.parse(["a", "b"]) }
 }
 
 @Test func collectsDeclarationsAndSafetyMetadata() throws {

@@ -39,7 +39,7 @@ The scanner builds the package and its tests with indexing enabled, parses decla
 
 Add `// swift-dce: keep` immediately above a declaration when runtime use cannot be indexed. Set `INDEXSTORE_LIBRARY_PATH` if `libIndexStore` is outside the active Swift toolchain's standard location.
 
-Exit statuses: `0` success, `1` strict-mode findings, `2` usage/build/scan error.
+Exit status `1` indicates strict-mode findings; argument, build, and scan failures return nonzero.
 
 ## Current scope
 

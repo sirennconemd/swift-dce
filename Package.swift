@@ -7,6 +7,7 @@ let package = Package(
   name: "swift-dce",
   platforms: [.macOS(.v10_15)],
   dependencies: [
+    .package(url: "https://github.com/apple/swift-argument-parser.git", exact: "1.6.2"),
     .package(url: "https://github.com/swiftlang/swift-syntax.git", exact: "603.0.2"),
     .package(
       url: "https://github.com/swiftlang/indexstore-db.git",
@@ -18,6 +19,7 @@ let package = Package(
     .executableTarget(
       name: "swift-dce",
       dependencies: [
+        .product(name: "ArgumentParser", package: "swift-argument-parser"),
         .product(name: "SwiftParser", package: "swift-syntax"),
         .product(name: "SwiftSyntax", package: "swift-syntax"),
         .product(name: "IndexStoreDB", package: "indexstore-db"),

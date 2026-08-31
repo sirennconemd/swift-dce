@@ -1,5 +1,5 @@
 {
-  "originHash" : "40877e193b4574523e04f65345328d9686a2d7ad37d83329ff0d8f451eb3dac3",
+  "originHash" : "c9970c5f18eae76e2c50e0a97245682cc287a4383b69dba1f7962699c1e89831",
   "pins" : [
     {
       "identity" : "indexstore-db",
@@ -7,6 +7,15 @@
       "location" : "https://github.com/swiftlang/indexstore-db.git",
       "state" : {
         "revision" : "003ac41513ba291f10ff1a0147ae68588914668d"
+      }
+    },
+    {
+      "identity" : "swift-argument-parser",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/apple/swift-argument-parser.git",
+      "state" : {
+        "revision" : "cdd0ef3755280949551dc26dee5de9ddeda89f54",
+        "version" : "1.6.2"
       }
     },
     {

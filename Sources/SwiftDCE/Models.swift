@@ -1,49 +1,18 @@
+import ArgumentParser
 import Foundation
 
-struct ScanOptions: Equatable {
-  var path = "."
-  var json = false
-  var strict = false
-  var includePublic = false
-
-  static let usage = """
-    Usage: swift-dce scan [path] [--json] [--strict] [--include-public]
-
-      --json            Emit findings as JSON
-      --strict          Exit 1 when findings exist
-      --include-public  Treat public API as closed-world
-    """
-
-  static func parse(_ arguments: [String]) throws -> ScanOptions {
-    guard arguments.first == "scan" else { throw ScanError.usage }
-    var options = ScanOptions()
-    for argument in arguments.dropFirst() {
-      switch argument {
-      case "--json": options.json = true
-      case "--strict": options.strict = true
-      case "--include-public": options.includePublic = true
-      case "--help", "-h": throw ScanError.usage
-      default:
-        if argument.hasPrefix("-") || options.path != "." {
-          throw ScanError.invalidArgument(argument)
-        }
-        options.path = argument
-      }
-    }
-    return options
-  }
+struct ScanOptions: ParsableArguments {
+  @Argument(help: "Path to the Swift package.") var path = "."
+  @Flag(help: "Emit findings as JSON.") var json = false
+  @Flag(help: "Exit 1 when findings exist.") var strict = false
+  @Flag(help: "Treat public API as closed-world.") var includePublic = false
 }
 
 enum ScanError: Error, CustomStringConvertible {
-  case usage
-  case invalidArgument(String)
   case message(String)
 
   var description: String {
     switch self {
-    case .usage: ScanOptions.usage
-    case .invalidArgument(let argument):
-      "unknown or duplicate argument: \(argument)\n\n\(ScanOptions.usage)"
     case .message(let message): message
     }
   }
