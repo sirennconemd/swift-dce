@@ -32,7 +32,7 @@ Goal: the default open-source dead-code tool for Swift: fast, conservative, CI-f
 ## First supported scope
 
 - Swift Package Manager projects only.
-- macOS/Linux CLI.
+- macOS CLI; add Linux once the IndexStoreDB dependency builds there.
 - Report private/internal dead declarations.
 - No auto-delete yet.
 

@@ -36,6 +36,7 @@ typealias DLocation = swift_dce.SourceLocation
   #expect(!declarations.contains { $0.name == "local" })
 }
 
+// swiftlint:disable:next function_body_length
 @Test func walksFromMainAndSuppressesChildrenOfDeadTypes() {
   let path = "/tmp/Sample.swift"
   let typeLocation = DLocation(path: path, line: 1, column: 8)

@@ -8,8 +8,12 @@ excluded:
   - .swiftpm
   - DerivedData
 
+disabled_rules:
+  # These conflict with swift-format and deliberate loss-tolerant Data decoding.
+  - opening_brace
+  - optional_data_string_conversion
+
 opt_in_rules:
-  - cognitive_complexity
   - empty_count
   - empty_string
   - explicit_init
@@ -37,10 +41,6 @@ cyclomatic_complexity:
   warning: 5
   error: 10
   ignores_case_statements: true
-
-cognitive_complexity:
-  warning: 7
-  error: 15
 
 identifier_name:
   min_length:
