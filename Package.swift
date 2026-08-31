@@ -27,7 +27,7 @@ let package = Package(
     ),
     .testTarget(
       name: "SwiftDCETests",
-      dependencies: ["swift-dce"]
+      dependencies: ["SwiftDCE"]
     ),
   ],
   swiftLanguageModes: [.v6]

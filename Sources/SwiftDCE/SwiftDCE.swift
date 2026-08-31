@@ -2,7 +2,7 @@ import ArgumentParser
 import Foundation
 
 @main
-struct SwiftDCE: ParsableCommand {
+struct SwiftDCECommand: ParsableCommand {
   static let configuration = CommandConfiguration(
     commandName: "swift-dce",
     abstract: "Conservative dead-code reporting for SwiftPM projects.",

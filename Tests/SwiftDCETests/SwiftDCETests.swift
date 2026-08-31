@@ -2,9 +2,9 @@ import Foundation
 import IndexStoreDB
 import Testing
 
-@testable import swift_dce
+@testable import SwiftDCE
 
-typealias DLocation = swift_dce.SourceLocation
+typealias DLocation = SwiftDCE.SourceLocation
 
 @Test func parsesCLIOptions() throws {
   let options = try ScanOptions.parse(["Project", "--json", "--strict"])
@@ -108,6 +108,25 @@ typealias DLocation = swift_dce.SourceLocation
     includePublic: true
   )
   #expect(closedWorld.map(\.name) == ["dead", "publicDead"])
+}
+
+@Test func scansSimplePackage() throws {
+  let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+  try FileManager.default.createDirectory(
+    at: directory.appendingPathComponent("Sources/Sample"), withIntermediateDirectories: true)
+  defer { try? FileManager.default.removeItem(at: directory) }
+  try """
+  // swift-tools-version: 6.0
+  import PackageDescription
+  let package = Package(name: "Sample", targets: [.target(name: "Sample")])
+  """.write(
+    to: directory.appendingPathComponent("Package.swift"), atomically: true, encoding: .utf8)
+  try "func unused() {}\n".write(
+    to: directory.appendingPathComponent("Sources/Sample/Sample.swift"), atomically: true,
+    encoding: .utf8)
+
+  let options = try ScanOptions.parse([directory.path])
+  #expect(try Scanner().scan(options: options).map(\.name) == ["unused"])
 }
 
 @Test func rendersDeterministicJSON() throws {

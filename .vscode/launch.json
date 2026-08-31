@@ -19,6 +19,26 @@
             "target": "swift-dce",
             "configuration": "release",
             "preLaunchTask": "swift: Build Release swift-dce"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-dce}",
+            "name": "Debug SwiftDCE",
+            "target": "SwiftDCE",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug SwiftDCE"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:swift-dce}",
+            "name": "Release SwiftDCE",
+            "target": "SwiftDCE",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release SwiftDCE"
         }
     ]
 }
