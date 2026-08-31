@@ -21,11 +21,13 @@ let package = Package(
         .product(name: "SwiftParser", package: "swift-syntax"),
         .product(name: "SwiftSyntax", package: "swift-syntax"),
         .product(name: "IndexStoreDB", package: "indexstore-db"),
-      ]
+      ],
+      path: "Sources/SwiftDCE"
     ),
     .testTarget(
       name: "swift-dceTests",
-      dependencies: ["swift-dce"]
+      dependencies: ["swift-dce"],
+      path: "Tests/SwiftDCETests"
     ),
   ],
   swiftLanguageModes: [.v6]
